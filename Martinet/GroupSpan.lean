@@ -1,0 +1,181 @@
+module
+
+public import Martinet.GroupLayers
+
+@[expose] public section
+
+/-!
+# Generating layers and mapping between them
+
+A predicate on representatives is closed if it defines a subgroup on the
+layer. This lets us prove statements by induction on generators without
+making any freeness assumptions on the representatives.
+-/
+
+namespace Martinet.Circulant
+
+open scoped commutatorElement
+
+variable {G : Type*} [Group G] {n m : ℕ} {u v : G}
+
+/-- Closure under the subgroup operations and changing the representative. -/
+structure Closed (n : ℕ) (P : G → Prop) : Prop where
+  one : P 1
+  mul : ∀ {u v}, u ∈ L G n → v ∈ L G n → P u → P v → P (u * v)
+  inv : ∀ {u}, u ∈ L G n → P u → P u⁻¹
+  congr : ∀ {u v}, q n u = q n v → P u → P v
+
+/-- A family of representatives suffices to prove every closed predicate. -/
+def Spans (n : ℕ) (S : Set G) : Prop :=
+  ∀ (P : G → Prop), Closed n P → (∀ u ∈ S, P u) → ∀ u ∈ L G n, P u
+
+/-- The map on representatives induces a homomorphism of the layers. -/
+structure LayerMap (n m : ℕ) (f : G → G) : Prop where
+  mem : ∀ {u}, u ∈ L G n → f u ∈ L G m
+  one : f 1 = 1
+  mul : ∀ {u v}, u ∈ L G n → v ∈ L G n → q m (f (u * v)) = q m (f u) * q m (f v)
+  congr : ∀ {u v}, q n u = q n v → q m (f u) = q m (f v)
+
+/-- The image, tested on representatives. -/
+def Hit (n m : ℕ) (f : G → G) (v : G) : Prop :=
+  ∃ u ∈ L G n, q m v = q m (f u)
+
+/-- Surjectivity onto the entire target layer. -/
+def Onto (n m : ℕ) (f : G → G) : Prop :=
+  ∀ v ∈ L G m, Hit n m f v
+
+variable {P : G → Prop} {f : G → G}
+
+theorem LayerMap.inv (hf : LayerMap n m f) (hu : u ∈ L G n) :
+    q m (f u⁻¹) = (q m (f u))⁻¹ := by
+  apply eq_inv_of_mul_eq_one_left
+  rw [← hf.mul ((L G n).inv_mem hu) hu, inv_mul_cancel, hf.one, map_one]
+
+theorem LayerMap.preimage (hf : LayerMap n m f) (hp : Closed m P) :
+    Closed n (fun u => P (f u)) := by
+  constructor
+  · simpa only [hf.one] using hp.one
+  · intro u v hu hv pu pv
+    exact hp.congr ((map_mul _ _ _).trans (hf.mul hu hv).symm)
+      (hp.mul (hf.mem hu) (hf.mem hv) pu pv)
+  · intro u hu pu
+    exact hp.congr ((map_inv _ _).trans (hf.inv hu).symm) (hp.inv (hf.mem hu) pu)
+  · exact fun h => hp.congr (hf.congr h)
+
+theorem LayerMap.image (hf : LayerMap n m f) : Closed m (Hit n m f) := by
+  constructor
+  · exact ⟨1, (L G n).one_mem, by rw [hf.one]⟩
+  · rintro _ _ _ _ ⟨u, hu, eu⟩ ⟨v, hv, ev⟩
+    exact ⟨u * v, (L G n).mul_mem hu hv, by rw [map_mul, eu, ev, hf.mul hu hv]⟩
+  · rintro _ _ ⟨u, hu, eu⟩
+    exact ⟨u⁻¹, (L G n).inv_mem hu, by rw [map_inv, eu, hf.inv hu]⟩
+  · rintro _ _ h ⟨u, hu, eu⟩
+    exact ⟨u, hu, h.symm.trans eu⟩
+
+theorem bracket_left_map (hu : u ∈ L G n) :
+    LayerMap 0 (n + 1) (fun x => ⁅x, u⁆) where
+  mem := fun {_} _ => bracket_mem _ hu
+  one := commutatorElement_one_left _
+  mul := fun _ _ => bracket_mul_left _ _ hu
+  congr := fun h => bracket_congr_left h hu
+
+theorem bracket_right_map (n : ℕ) (x : G) :
+    LayerMap n (n + 1) (fun u : G => ⁅x, u⁆) where
+  mem := bracket_mem x
+  one := commutatorElement_one_right _
+  mul := fun _ hv => bracket_mul_right _ _ hv
+  congr := bracket_congr_right x
+
+variable {X Y : Set G}
+
+theorem spans_top (hX : Subgroup.closure X = ⊤) : Spans 0 X := by
+  intro P hp hs u hu0
+  clear hu0
+  have hu : u ∈ Subgroup.closure X := hX.symm ▸ Subgroup.mem_top _
+  induction hu using Subgroup.closure_induction with
+  | mem x hx => exact hs x hx
+  | one => exact hp.one
+  | mul x y _ _ px py => exact hp.mul (mem_zero x) (mem_zero y) px py
+  | inv x _ px => exact hp.inv (mem_zero x) px
+
+theorem spans_full (G : Type*) [Group G] (n : ℕ) : Spans n (L G n : Set G) :=
+  fun _ _ hs => hs
+
+theorem Spans.step (hX : Spans 0 X) (hY : Spans n Y)
+    (hp : Closed (n + 1) P) (hs : ∀ x ∈ X, ∀ y ∈ Y, P ⁅x, y⁆) :
+    ∀ u ∈ L G (n + 1), P u := by
+  intro u hu
+  have h : L G (n + 1) =
+      Subgroup.closure {g | ∃ x ∈ (⊤ : Subgroup G), ∃ y ∈ L G n, ⁅x, y⁆ = g} :=
+    L_succ
+  rw [h] at hu
+  induction hu using Subgroup.closure_induction with
+  | mem t ht =>
+    rcases ht with ⟨x, _, y, hy, rfl⟩
+    refine hX _ ((bracket_left_map hy).preimage hp) ?_ x (mem_zero x)
+    intro a ha
+    exact hY _ ((bracket_right_map n a).preimage hp) (hs a ha) y hy
+  | one => exact hp.one
+  | mul x y hx hy px py => exact hp.mul (h.symm ▸ hx) (h.symm ▸ hy) px py
+  | inv x hx px => exact hp.inv (h.symm ▸ hx) px
+
+variable {ι : Type*} {x : ι → G}
+
+/-- Generation by involutions, recorded once for all layers. -/
+structure Involutions (x : ι → G) : Prop where
+  sq : ∀ i, x i ^ 2 = 1
+  gen : Subgroup.closure (Set.range x) = ⊤
+
+theorem Involutions.span (hx : Involutions x) : Spans 0 (Set.range x) :=
+  spans_top hx.gen
+
+theorem closed_exponent (G : Type*) [Group G] (n : ℕ) :
+    Closed n (fun u : G => (q n u) ^ 2 = 1) := by
+  constructor
+  · simp
+  · intro u v hu _ pu pv
+    rw [map_mul, (central hu v).mul_pow, pu, pv, one_mul]
+  · intro u _ pu
+    rw [map_inv, inv_pow, pu, inv_one]
+  · intro _ _ h pu
+    rw [← h]
+    exact pu
+
+/-- Every lower central factor of a group generated by involutions
+has exponent dividing two. -/
+theorem Involutions.exponent (hx : Involutions x) (hu : u ∈ L G n) :
+    (q n u) ^ 2 = 1 := by
+  cases n with
+  | zero =>
+    refine hx.span _ (closed_exponent G 0) ?_ u hu
+    rintro _ ⟨i, rfl⟩
+    rw [← map_pow, hx.sq, map_one]
+  | succ n =>
+    refine hx.span.step (spans_full G n) (closed_exponent G (n + 1)) ?_ u hu
+    rintro _ ⟨i, rfl⟩ y hy
+    rw [pow_two, ← bracket_mul_left _ _ hy, ← pow_two, hx.sq, commutatorElement_one_left, map_one]
+
+theorem Involutions.self_inv (hx : Involutions x) (hu : u ∈ L G n) :
+    (q n u)⁻¹ = q n u :=
+  inv_eq_of_mul_eq_one_right ((pow_two _).symm.trans (hx.exponent hu))
+
+theorem Involutions.square_mem (hx : Involutions x) (hu : u ∈ L G n) :
+    u ^ 2 ∈ L G (n + 1) := by
+  rw [← q_one, map_pow, hx.exponent hu]
+
+theorem Involutions.square_congr (hx : Involutions x) (h : q n u = q n v) :
+    q (n + 1) (u ^ 2) = q (n + 1) (v ^ 2) := by
+  obtain ⟨d, hd, rfl⟩ := q_eq_factor h
+  rw [map_pow, map_pow, map_mul, (central hd u).symm.mul_pow, hx.exponent hd, mul_one]
+
+/-- Squaring gives a homomorphism on every layer after the abelianization. -/
+theorem Involutions.square_map (hx : Involutions x) (hn : 1 ≤ n) :
+    LayerMap n (n + 1) (fun u : G => u ^ 2) where
+  mem := hx.square_mem
+  one := one_pow _
+  mul := by
+    intro u v hu hv
+    rw [map_pow, map_mul, (commute_next (L_anti hn hu) hv).mul_pow, map_pow, map_pow]
+  congr := hx.square_congr
+
+end Martinet.Circulant

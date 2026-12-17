@@ -1,0 +1,23 @@
+A finite Hilbert 2-class field tower in 2-rank four
+
+The files under UnitDistance/Upstream/Yamaguchi are the 802 modules needed
+from Naganori Yamaguchi's SawinTotallyRealTowers, licensed under Apache 2.0.
+Original source
+https://github.com/n-yamaguchi-0729/SawinTotallyRealTowers/tree/3a455e1aa9140dbbe7b7d68f508392a69c86d0f4
+
+The Lean 4.35 port, including module declarations, compatibility edits
+and relocated imports, comes from the development under Eric Naslund's
+direction in September 2026, Arithmetic field families and planar unit distances.
+https://github.com/enaslund/unit-distance-bound-0.0427/tree/b43f0c5bfd7a3276597c6a47ad99b9e5b8d3d21f/lean
+
+The port's upstream notice is available at
+https://github.com/enaslund/unit-distance-bound-0.0427/blob/b43f0c5bfd7a3276597c6a47ad99b9e5b8d3d21f/lean/NOTICE
+
+Each selected module is retained byte for byte with LF line endings.
+The original license and both historical patches mentioned in the file
+headers are in third-party/yamaguchi. The SHA256SUMS file there matches
+the corresponding entries in the port's lean/SOURCE_SNAPSHOT.json.
+
+The proof uses the class field theory and ramification arguments from
+that library. None of the planar geometry results is imported.
+Mathlib and its dependencies retain their respective licenses.

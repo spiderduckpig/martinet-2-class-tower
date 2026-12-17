@@ -1,0 +1,78 @@
+\section{Frequency of the circulant condition}\label{sec:density}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density}]
+By genus theory, rank four amounts to five prime discriminants
+\cite[p.~66]{Mar}. Write
+\[
+      L=\log\log X,\qquad N(X)=\frac{X L^4}{4!\log X}.
+\]
+Even discriminants contribute $O(XL^3/\log X)$, since only four odd
+prime factors remain. For odd negative fundamental discriminants
+we count $p_1<\cdots<p_5$ with $2<p_1$,
+$p_1\cdots p_5\le X$ and $p_1\cdots p_5\equiv3\pmod4$.
+Their number is asymptotic to $N(X)/2$. Those with all five primes
+$3\bmod4$ number asymptotically $N(X)/32$, and on this subset the
+ten symbols $\symb{p_j}{p_i}$ with $i<j$ are equidistributed.
+Compare \cite[Theorems 3.1 and 4.1]{Rho}. We give the details with the
+product cutoff, since it is the discriminant that orders the fields.
+
+Products below $\sqrt X$ contribute negligibly. Otherwise
+$p_5\ge X^{1/10}$, so for $m=p_1\cdots p_4$ the number of choices
+for $p_5$ is $O(X/(m\log X))$. This argument with four primes also
+gives the bound for even discriminants. We may discard $p_4>X^{1/L}$
+at a cost $O(X L^3\log L/\log X)$ by Mertens' theorem. On the remaining
+range $\log(X/m)\sim\log X$ uniformly. The prime number theorem in
+progressions counts the largest prime in a prescribed odd class modulo
+four with main term $X/(2m\log X)$. Imposing $p_5>p_4$ removes at most
+$X^{5/L}$ tuples. In the unrestricted count the required residue class
+of $p_5$ is determined by $m$. The sum of $1/m$ over the four smaller
+primes is asymptotic to $L^4/4!$, or to $(L/2)^4/4!$ when all four
+are $3\bmod4$, by Mertens' theorem in progressions. This proves the
+two counts.
+
+For equidistribution it suffices to sum each nonempty product of
+the ten symbols with error $o(N(X))$. We can restrict to
+\[
+       p_1>(\log X)^{16},\qquad p_{i+1}>p_i^3\quad(1\le i<5).
+\]
+Indeed the discarded reciprocal sums cost $O(L^3\log L)$ in place
+of $L^4$. For the first restriction use
+$\sum_{p\le(\log X)^{16}}1/p=O(\log L)$, and for two consecutive smaller
+primes use $\sum_{p<q\le p^3}1/q=O(1)$ for each $p$. A violation at
+the last pair requires $p_4\ge X^{1/30}$ when the product is at least
+$\sqrt X$.
+
+Split each variable into dyadic intervals. Choose one selected symbol
+$\symb q p$, where $P<p\le2P$ and $Q<q\le2Q$, and fix the other three
+primes. Here $Q\ge P^3/2$. The remaining sum has the form
+\[
+   \sum_{Q<q\le2Q}\beta_q
+   \sum_{\substack{P<p\le2P\\p\ {\rm prime}}}
+       \alpha_p\,{\bf1}_{I_p}(q)\symb q p ,
+   \qquad |\alpha_p|,|\beta_q|\le1 ,
+\]
+where $I_p$ is an interval and $\beta_q$ restricts $q$ to the
+required primes. All symbol factors except the selected one depend on
+at most one of $p,q$. Cauchy--Schwarz in $q$, extending the second moment
+to integers, bounds its square by
+\[
+     O\bigl(Q(PQ+P^4)\bigr)=O(PQ^2).
+\]
+The diagonal contributes $O(PQ)$ inside the parentheses. For distinct
+$p,p'$ the product of the characters sums to zero over a period $pp'$,
+so the sum over $I_p\cap I_{p'}$ is $O(P^2)$. Each nonempty box
+therefore contributes $O(X/\sqrt P)$ after summing the three fixed
+variables. The $O((\log X)^5)$ boxes together give $o(N(X))$.
+
+Finally, for five primes $3\bmod4$ quadratic reciprocity makes $F$ the
+adjacency matrix of a tournament. The displayed tournament in
+\eqref{eq:B} has exactly five automorphisms. Translations act
+transitively, and fixing one vertex fixes its two out-neighbors
+individually by the edge between them, and likewise its in-neighbors.
+Thus $5!/5=24$ of the $2^{10}$ labelled tournaments give \eqref{eq:B}.
+The desired relative density is
+\[
+        \frac{1/32}{1/2}\,\frac{24}{2^{10}}=\frac{3}{2048}.
+        \qedhere
+\]
+\end{proof}

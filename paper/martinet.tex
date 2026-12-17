@@ -1,0 +1,205 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[a4paper,textwidth=151mm,textheight=228mm,centering,headsep=13pt]{geometry}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{20,63,105}
+\usepackage[unicode,colorlinks,allcolors=inkblue,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Martinet's question on 2-class towers of imaginary quadratic fields},
+  pdfsubject={Finite 2-class towers in 2-class rank four},
+  pdfkeywords={class field tower, imaginary quadratic field, 2-group, Redei matrix},
+  pdfauthor={},pdfcreator={},pdfproducer={}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\frenchspacing
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbf F_2}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\K}[1]{\Q(\sqrt{#1})}
+\newcommand{\symb}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Kone}{K_1}
+\newcommand{\Ktwo}{K_2}
+\newcommand{\Kthree}{K_3}
+\newcommand{\linkdoi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\title[Martinet's question on $2$-class towers]{Martinet's question on $2$-class towers\\
+of imaginary quadratic fields}
+\subjclass[2020]{Primary 11R29, 11R37. Secondary 11R45, 20D15}
+\keywords{Class field tower, imaginary quadratic field, R\'edei matrix, lower central series}
+\date{}
+
+\begin{document}
+\begin{abstract}
+The least $2$-class rank that forces an imaginary quadratic field to have
+an infinite Hilbert $2$-class field tower is five. We prove that
+$\K{-766227}$ and every field in a family defined by a circulant
+pattern of quadratic residue symbols have $2$-class group
+$(\Z/2\Z)^4$ and tower length exactly three. The pattern has relative
+density $3/2048$ among imaginary quadratic fields of $2$-class rank four.
+In the Galois group of the tower over $\Q$, every element of the fourth
+lower central subgroup is a single commutator with complex conjugation.
+Consequently complex conjugation acts there by inversion. We determine
+the first four lower central factors and show that the third step
+has degree between $4$ and $64$. The lower bound uses the relation
+rank over an intermediate field of degree $16$.
+\end{abstract}
+\maketitle
+
+\section{Martinet's question}\label{sec:intro}
+
+For a number field $K$, let $\Cl_2(K)$ be the Sylow $2$-subgroup of its
+ideal class group and put $d_2(K)=\dim_{\F}\Cl(K)/2\Cl(K)$.
+For a finite abelian group $A$, Martinet's $d(A)$ at $p=2$
+\cite[p.~66]{Mar} is $\dim_{\F} A[2]=\dim_{\F}(A/2A)$, since doubling
+has kernel and cokernel of equal order.
+Starting with $K_0=K$, write $K_{n+1}$ for the Hilbert $2$-class field of
+$K_n$, its maximal unramified abelian extension of $2$-power degree.
+The length of a finite tower is the least $n$ with $K_{n+1}=K_n$.
+
+Martinet \cite[\S7, pp.~72--73]{Mar} asked for the least integer $t$
+such that every imaginary quadratic field $K$ with $d_2(K)\ge t$
+has an infinite $2$-class tower. He showed that $4\le t\le5$.
+Indeed, if the tower is finite and $d=d_2(K)>0$, its Galois group
+over $K$ has generator rank $d$ and relation rank $r$ as a pro-$2$
+group. The Golod--Shafarevich inequality and the Shafarevich relation
+bound give $d^2/4<r\le d+1$ \cite[\S7]{Mar}. This forces $d\le4$.
+
+\begin{theorem}\label{thm:threshold}
+The answer to Martinet's question is $t=5$. In particular, for
+$K=\K{-766227}$ one has
+\[
+   \Cl_2(K)\simeq(\Z/2\Z)^4
+   \qquad\text{and}\qquad K_4=K_3 .
+\]
+\end{theorem}
+
+The example belongs to a family specified entirely by quadratic
+residue symbols. A prime discriminant at an odd prime $p$ is
+$p^*=(-1)^{(p-1)/2}p$. At $2$ it is one of $-4,8,-8$.
+Let $D=\prod_{i\in\Z/5\Z}d_i<0$ be a product of five prime discriminants
+at distinct primes $p_i$. Write $K=\K D$ and
+$E=\Q(\sqrt{d_0},\ldots,\sqrt{d_4})$. Define $F$ over $\F$ by
+\[
+ F_{ii}=0,\qquad (-1)^{F_{ij}}=\symb{d_j}{p_i}\quad(i\ne j),
+\]
+where the symbol is Kronecker's. Thus a row records splitting at a fixed
+rational prime. We say that $D$ satisfies the \emph{circulant condition}
+if the factors can be ordered so that
+\begin{equation}\label{eq:B}
+ d_i<0\quad(0\le i<5),\qquad
+ F=\begin{pmatrix}
+ 0&1&1&0&0\\
+ 0&0&1&1&0\\
+ 0&0&0&1&1\\
+ 1&0&0&0&1\\
+ 1&1&0&0&0
+ \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:B}, one has $\Kone=E$,
+$\Cl_2(K)\simeq(\Z/2\Z)^4$ and $K_2\ne K_3=K_4$.
+Moreover $d_2(E)=6$, and $\Gal(\Kthree/\Ktwo)$ is a noncyclic
+abelian group of exponent dividing four with
+\[
+                     4\le [\Kthree:\Ktwo]\le64 .
+\]
+\end{theorem}
+
+Condition \eqref{eq:B} is case B of V.~Y.~Wang
+\cite[\S4.2, Remark~4.4 and Example~4.5]{Wan}.
+His off-diagonal R\'edei entries use the transposed convention.
+Reversing the cyclic order changes the displayed matrix into its
+transpose. In that work the symmetry of B was an obstacle to applying
+infinity criteria. Here the cyclic pattern forces five triple
+commutators to coincide in the third lower central factor. This lets
+us calculate the commutators with complex conjugation in degree four.
+
+\begin{corollary}\label{cor:family}
+For every prime $q\equiv107\pmod{28644}$ the field
+$\K{-7161q}$ satisfies Theorem~\ref{thm:main}.
+\end{corollary}
+\begin{proof}
+Use Wang's progression \cite[Example~4.5]{Wan} in reverse order,
+\[
+ (d_0,d_1,d_2,d_3,d_4)=(-31,-7,-q,-11,-3).
+\]
+For $q=107$ the sets of column indices with symbol $-1$ are
+$\{1,2\},\{2,3\},\{3,4\},\{4,0\},\{0,1\}$, respectively.
+Indeed, for two distinct primes $p,r\equiv3\pmod4$ one has
+$\symb{-r}{p}=\symb p r$. The congruence modulo
+$28644=4\cdot31\cdot7\cdot11\cdot3$ preserves all ten independent
+symbols by quadratic reciprocity. The residue class is reduced, so
+Dirichlet's theorem supplies infinitely many primes. Taking $q=107$
+gives $D=-766227$.
+\end{proof}
+
+The two examples in \cite[Example~4.5]{Wan} with a factor $-8$ have
+discriminants $-73416$ and $-57288$. They also satisfy \eqref{eq:B}.
+The tuple $(-3,-19,-7,-11,-71)$ gives the odd example $D=-311619$.
+
+\begin{theorem}\label{thm:density}
+Ordered by absolute discriminant, the fields satisfying \eqref{eq:B}
+have relative density $3/2048$ among imaginary quadratic fields of
+$2$-class rank four. In particular the lower relative density of fields
+with $2$-class tower of length three in this population is at least $3/2048$.
+\end{theorem}
+
+Earlier work on rank four gives many infinite towers, for instance
+when exactly one prime discriminant is negative \cite{Mou}. See
+\cite{Ben,Wan} for a treatment by R\'edei matrices.
+Boston and J.~Wang \cite[\S9]{BW} gave computational evidence for
+finiteness at $D=-5460$. Their Conjecture~9.1 concerns an abelian subgroup
+generated by eighth powers in descendants of candidate tower quotients.
+Working over $\Q$, we obtain an abelian subgroup of this kind from
+the five local relations and complex conjugation. Our criterion does not decide
+the case
+$D=-5460$.
+
+Sections~\ref{sec:local}--\ref{sec:cycle} prove finiteness and the
+upper bound on length. Sections~\ref{sec:tail} and \ref{sec:exact} give the
+additional group and class group information. Section~\ref{sec:length}
+rules out towers of length two. We prove
+Theorem~\ref{thm:density} in Section~\ref{sec:density} and treat
+three further residue patterns in Section~\ref{sec:other}.
+
+\smallskip
+\noindent\emph{Formal verification of the example.}
+The \href{https://github.com/spiderduckpig/martinet-2-class-tower}
+{accompanying formalization} uses Lean 4.35.0-rc2.
+For the imaginary quadratic field of discriminant $-766227$,
+\texttt{Martinet.counterexample} in \texttt{Martinet.lean} proves
+that the class group modulo squares has order $16$ and that the
+maximal unramified Galois $2$-extension in an algebraic closure is
+finite with Galois group of derived length at most three.
+The theorems \texttt{Martinet.field\_result} and
+\texttt{Martinet.card\_twoTorsion} give the rank four and the count
+$|\Cl(K)[2]|=16$, respectively. Combining this example with the
+classical upper bound gives $t=5$. The proofs of exact length,
+the structure results and the assertions about families are
+given in this paper.
+
+\input{local}
+\input{cycle}
+\input{structure}
+\input{length}
+\input{density}
+\input{other}
+\clearpage
+\renewcommand{\bibliofont}{\normalsize}
+\input{bibliography}
+\end{document}

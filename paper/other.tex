@@ -1,0 +1,119 @@
+\section{Three further patterns}\label{sec:other}
+
+It is possible for the same commutator test to succeed when just three
+prime discriminants are negative. In this section a binary string gives
+a row of $F$ from left to right, in column order $0,1,2,3,4$.
+
+\begin{theorem}\label{thm:other}
+Suppose $d_0=-4$, $d_1,d_2<0$, $d_3,d_4>0$, and the rows of $F$ are
+one of the following three lists.
+\[
+\begin{array}{c@{\quad}ccccc@{\qquad}r}
+\toprule
+ & F_0&F_1&F_2&F_3&F_4 & \text{Example }D\\
+\midrule
+\mathrm{I}   &01011&10111&10010&01101&01010&-22260\\
+\mathrm{II}  &01010&10111&10001&01001&01110&-31620\\
+\mathrm{III} &00011&10010&11011&01101&00110&-41860\\
+\bottomrule
+\end{array}
+\]
+Then $\Cl_2(K)\simeq(\Z/2\Z)^4$ and $K_4=K_3$.
+Each list occurs for infinitely many fields.
+\end{theorem}
+
+\begin{proof}
+The example tuples in order are
+\[
+ (-4,-3,-7,5,53),\quad (-4,-3,-31,5,17),\quad
+ (-4,-23,-7,5,13).
+\]
+Direct evaluation of the Kronecker symbols gives the displayed rows.
+Varying the last prime in its residue class modulo $8p_1p_2p_3$
+preserves every entry by quadratic reciprocity, and Dirichlet's
+theorem applies.
+
+Work with $G$ and $H$ from Section~\ref{sec:local}. Put
+$b_{ij}=[x_i,x_j]\in V_2$. The five relations
+$\sum_jF_{ij}b_{ij}=0$ express the ten pairs in terms of five
+of them, denoted $b_1,\ldots,b_5$. A string denotes a sum, for
+instance $13=b_1+b_3$. The first isolated $j$ in a row defines $b_j$.
+\begin{equation}\label{eq:pairs}
+\begin{array}{c|cccccccccc}
+ ij&01&02&03&04&12&13&14&23&24&34\\ \hline
+ \mathrm{I}   &1&2&3&13&12&4&24&2&5&24\\
+ \mathrm{II}  &1&2&1&3&12&4&24&5&2&4\\
+ \mathrm{III} &1&2&3&3&12&1&4&5&15&15
+\end{array}
+\end{equation}
+In each row the five sums $b_{0i}+b_{0j}+b_{ij}$ for
+$1\le i<j\le4$, $(i,j)\ne(1,2)$, span the five symbols.
+These are brackets of even vectors, so $H'=G'$ as before.
+
+Set $s_j=S b_j$ and let $U_i$ denote $[x_i,-]$ on $V_2$.
+Take $a=U_1 b_3$ in I and II, and $a=U_1 b_5$ in III.
+The next table gives $(U_i b_j)_{j=1}^5$ for each $i$, with digits
+now denoting $s_j$. The last row uses $U_c=U_0+U_1+U_2$.
+\begin{equation}\label{eq:actions}
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|ccccc|ccccc|ccccc}
+&\multicolumn{5}{c|}{\mathrm{I}}&\multicolumn{5}{c|}{\mathrm{II}}
+ &\multicolumn{5}{c}{\mathrm{III}}\\
+ i&1&2&3&4&5&1&2&3&4&5&1&2&3&4&5\\ \hline
+ 0&1&2&3&0&124&1&2&3&0&14&1&2&3&15&1\\
+ 1&1&2&a&4&124&1&2&a&4&14a&1&2&0&4&a\\
+ 2&1&2&0&a&5&1&2&0&a&5&1&2&1a&15&5\\
+ 3&a&2&3&4&4a&1&4&2a&4&5&1&a&3&5a&5\\
+ 4&12a&24&23a&0&5&2a&2&3&4&4a&15&1a&3&4&0\\ \hline
+ c&1&2&3a&4a&5&1&2&3a&4a&5a&1&2&13a&4&15a
+\end{array}
+\end{equation}
+We give details verifying that these are forced identities. The
+equations for the entries are
+\begin{equation}\label{eq:thirdrel}
+ U_i b_{ij}=S b_{ij},\qquad
+ U_i b_{jk}+U_j b_{ki}+U_k b_{ij}=0.
+\end{equation}
+Substitution of \eqref{eq:pairs} verifies \eqref{eq:actions} in these
+equations. To check uniqueness, subtract the proposed values from
+the actual entries. The first equations leave two free entries in
+each row. Their column indices in rows $0$ through $4$ are
+\[
+\begin{array}{c|ccccc}
+\mathrm{I}&45&35&34&15&12\\
+\mathrm{II}&45&35&34&23&15\\
+\mathrm{III}&45&35&34&24&12 .
+\end{array}
+\]
+Delete the entry defining $a$, whose difference is zero. Number the
+remaining differences $1,\ldots,9$ in row order and then column order.
+The nine Jacobi equations on triples other than $012$, in lexicographic
+order, have the following row supports.
+\[
+\begin{array}{c|ccccccccc}
+ &013&014&023&024&034&123&124&134&234\\ \hline
+\mathrm{I}&16&18&4&249&168&56&3589&9&579\\
+\mathrm{II}&1&18&26&4&178&356&58&6&569\\
+\mathrm{III}&3&138&246&249&2&6&589&78&8
+\end{array}
+\]
+Each system has zero kernel. In I, adding the equations for $013,014$
+and $034$ eliminates all but variable $1$, after which successive
+substitution suffices. In II and III, successively using equations
+with just one remaining variable suffices from the start. This proves
+\eqref{eq:actions} without assuming independence in the actual group.
+
+It follows that $V_3$ is spanned by $s_1,\ldots,s_5,a$. Each of
+$x_1,x_2,x_3,x_4,c$ has a row containing $a$ plus a sum of $s_j$.
+Thus \eqref{eq:twice} and \eqref{eq:S} give $[x,a]\in S V_3$ for each
+of these five $x$. They span $V_1$, so $V_4=S V_3$.
+For I and II, applying \eqref{eq:twice} to $x_0,b_5$ yields $S s_4=0$.
+For III, applying it to $x_0,b_4$ yields $S(s_1+s_5)=0$.
+In each case the five entries of row $c$ together with the indicated
+vector killed by $S$ span the six symbols $s_1,\ldots,s_5,a$.
+Consequently
+\[
+       V_4=S V_3=S[c,V_2]=[c,S V_2].
+\]
+Lemmas~\ref{lem:lift} and \ref{lem:derived} finish the proof.
+\end{proof}
