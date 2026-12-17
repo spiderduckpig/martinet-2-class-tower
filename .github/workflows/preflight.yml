@@ -6,6 +6,17 @@ permissions:
   contents: read
 
 jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: martinet0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+
   replay:
     name: Independent clean build and full kernel replay
     runs-on: ubuntu-24.04
@@ -53,12 +64,12 @@ jobs:
           sha256sum --quiet -c "$RUNNER_TEMP/source.sha"
           free -h
           df -h .
-      - name: Build the mathematical proof with one Lean worker
+      - name: Build Challenge and Solution with one Lean worker
         shell: bash
         run: |
           set -euo pipefail
           /usr/bin/time -f 'build elapsed_s=%e max_rss_kib=%M exit=%x' -o "$RUNNER_TEMP/build.txt" \
-            lake --no-cache build +Martinet
+            lake --no-cache build +Challenge +Solution
           cat "$RUNNER_TEMP/build.txt"
           sha256sum --quiet -c "$RUNNER_TEMP/source.sha"
           while IFS= read -r -d '' source; do
@@ -74,15 +85,15 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean -j1 Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
-          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/axioms.txt")" -eq 11
+          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/axioms.txt")" -eq 13
           grep -F "'Martinet.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/axioms.txt"
-      - name: Replay Martinet and every import in an empty kernel
+      - name: Replay Solution and every import in an empty kernel
         shell: bash
         run: |
           set -euo pipefail
           sha256sum --quiet -c "$RUNNER_TEMP/objects.sha"
           /usr/bin/time -f 'replay elapsed_s=%e max_rss_kib=%M exit=%x' -o "$RUNNER_TEMP/replay.txt" \
-            lake env leanchecker --fresh -v Martinet
+            lake env leanchecker --fresh -v Solution
           cat "$RUNNER_TEMP/replay.txt"
           sha256sum --quiet -c "$RUNNER_TEMP/source.sha"
           sha256sum --quiet -c "$RUNNER_TEMP/objects.sha"

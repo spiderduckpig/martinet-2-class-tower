@@ -1,9 +1,12 @@
 module
 
-import Martinet
+import Solution
 
 /-! Print the exact endpoint and its transitive axioms. -/
 
+#check Martinet.rank_four_finite_tower
+#print axioms Martinet.rank_four_finite_tower
+#print axioms Martinet.card_twoTorsion
 #check Martinet.counterexample
 #print axioms Martinet.counterexample
 #print axioms Martinet.field_result

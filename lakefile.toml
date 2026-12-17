@@ -1,6 +1,6 @@
 name = "martinet"
 version = "0.1.0"
-defaultTargets = ["Martinet"]
+defaultTargets = ["Challenge", "Solution"]
 moreLeanArgs = ["-j1"]
 
 [[require]]
@@ -13,3 +13,9 @@ name = "UnitDistance"
 
 [[lean_lib]]
 name = "Martinet"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

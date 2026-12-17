@@ -39,14 +39,20 @@ In a fresh checkout, run the following from the repository root. Setting the wor
 ```sh
 export LEAN_NUM_THREADS=1
 lake exe cache get
-lake --no-cache build +Martinet
+lake --no-cache build +Challenge +Solution
 lake env lean -j1 Audit.lean
-lake env leanchecker --fresh -v Martinet
+lake env leanchecker --fresh -v Solution
 ```
 
 The audit prints the complete statement and lists the transitive axioms. For `Martinet.counterexample` they are exactly `propext`, `Classical.choice` and `Quot.sound`. The final command replays the proof and its imports in a fresh kernel. Some imported sources produce compatibility and deprecation warnings. The proof uses no admitted steps, extra axioms or native evaluation shortcuts.
 
 The [paper build instructions](paper/README.md) are separate. The Lean development is self-contained apart from the pinned dependencies and runs without a TeX installation.
+
+## Independent comparison
+
+[Challenge.lean](Challenge.lean) gives the mathematical statement using only Mathlib. It contains one deliberate `sorry` where Comparator expects the proof to be supplied separately. No proof module imports the specification. [Solution.lean](Solution.lean) supplies the proof of the identical proposition as `Martinet.rank_four_finite_tower` by applying `Martinet.counterexample`. The [Comparator configuration](comparator.json) permits only the three standard axioms listed above.
+
+This branch adds the comparison to the [standalone proof](https://github.com/spiderduckpig/martinet-2-class-tower/tree/main). The mathematical development and the paper are identical on both branches.
 
 ## Sources and license
 
